@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=Tawuniya:wght@400;600;700&display=swap');
+
+:root{
+  --font-main: 'Tawuniya', sans-serif;
+  --critical-color: #e43939;
+  --critical-bg: #FFE5E5;
+  --color-light-bg: #f8f9fa;
+  --color-border: #e9ecef;
+  --color-text: #495057;
+  --color-mid-grey: #616161;
+  --radius-lg: 12px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+
+/* Dashboard.css - Section 8 Styles */
+#section8 {  
+  font-family: var(--font-main);
+  border-radius: 12px;
+  padding: 16px 12px;
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer; 
+  /* overflow-y: auto !important; */
+}
+
+.section8-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+/* Legends stack on the left (vertical) */
+.legends-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+/* single legend row */
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section8-title {
+  font-size: 14px;
+  color: #B8B8B8;
+  font-weight: 400;
+  justify-self: end;
+  align-self: start;
+  margin-top: 2px;
+}
+
+#section8 .legends-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+#section8 .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#section8 .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 10px;
+  
+}
+
+.legend-dot.orange { background: #ff7b00; }
+.legend-dot.red { background: #ff0000; }
+.legend-dot.purple { background: #7b61ff; }
+
+
+#section8 .legend-dot.first-time {
+  background-color: #ff0800ff;
+  margin-top: 1px;
+  margin-left: 15px;
+}
+
+#section8 .legend-dot.repeat {
+  background-color: #e26600ff;
+}
+
+#section8 .legend-text {
+  font-size: 12px;
+  color: #B8B8B8;
+  font-weight: 400;
+  text-transform: none;
+}
+
+#section8 .chart-container {
+  width: 100%;
+  height: 250px;
+  background: transparent;
+  overflow-y: auto;
+  margin-left: -50px;
+}
+
+/* Loading State */
+#section8.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Error State */
+#section8.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  height: 300px;
+}
+
+.error-title {
+  font-size: 16px;
+  color: #FF0000;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+
+#section8 .chart-box {
+  margin-top: 1px;
+  border-radius: 12px;
+  padding: 1px;
+  /* background: linear-gradient(180deg, rgba(63,50,96,0.98), rgba(29,24,44,0.95)); */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 10px 30px rgba(8,9,18,0.18);
+}
+
+#section8 .chart-container {
+  width: 100%;
+  height: 250px;
+  background: transparent;
+  overflow: visible;
+  margin-left: 5px;
+}
+
+/* grid lines and axis text are created by D3; these rules help override/normalize */
+#section8 .chart-container svg { display: block; width: 100%; height: 100%; }
+
+/* Responsive Design */
+/* MacBook Pro 16" and larger */
+@media screen and (max-width: 1680px) and (min-width: 1440px) {
+#section8 {  
+  font-family: "Tawuniya";
+  border-radius: 12px;
+  padding: 10px;
+  color: white;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow-y: auto;
+}
+
+.section8-title {
+  font-size: 14px;
+  color: #B8B8B8;
+  text-align: right;
+  margin-right: 15px;
+  margin-top: 4px;
+}
+
+#section8 .legends-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+#section8 .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#section8 .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+#section8 .legend-dot.first-time {
+  background-color: #ff0800ff;
+  margin-top: 1px;
+  margin-left: 15px;
+}
+
+#section8 .legend-dot.repeat {
+  background-color: #e26600ff;
+}
+
+#section8 .legend-text {
+  font-size: 14px;
+  color: #B8B8B8;
+  font-weight: 400;
+}
+
+#section8 .chart-container {
+  width: 100%;
+  height: 250px;
+  background: transparent;
+  overflow-y: auto;
+}
+
+/* Loading State */
+#section8.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Error State */
+#section8.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  height: 300px;
+}
+
+.error-title {
+  font-size: 16px;
+  color: #FF0000;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+}
+
+/* MacBook Pro 14" */
+@media screen and (max-width: 1440px) and (min-width: 1280px) {
+#section8 {  
+  font-family: "Tawuniya";
+  border-radius: 12px;
+  padding: 10px;
+  color: white;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow-y: auto;
+}
+
+.section8-title {
+  font-size: 14px;
+  color: #B8B8B8;
+  text-align: right;
+  margin-right: 15px;
+  margin-top: 4px;
+}
+
+#section8 .legends-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1px;
+  flex-wrap: wrap;
+}
+
+#section8 .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#section8 .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+#section8 .legend-dot.first-time {
+  background-color: #ff0800ff;
+  margin-top: 1px;
+  margin-left: 15px;
+}
+
+#section8 .legend-dot.repeat {
+  background-color: #e26600ff;
+}
+
+#section8 .legend-text {
+  font-size: 14px;
+  color: #B8B8B8;
+  font-weight: 400;
+}
+
+#section8 .chart-container {
+  width: 100%;
+  height: 250px;
+  background: transparent;
+  overflow-y: auto;
+}
+
+/* Loading State */
+#section8.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Error State */
+#section8.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  height: 300px;
+}
+
+.error-title {
+  font-size: 16px;
+  color: #FF0000;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+}
+
+/* MacBook Air */
+@media screen and (max-width: 1280px) and (min-width: 1024px) {
+#section8 {  
+  font-family: "Tawuniya";
+  border-radius: 12px;
+  padding: 10px;
+  color: white;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow-y: auto;
+}
+
+.section8-title {
+  font-size: 14px;
+  color: #B8B8B8;
+  text-align: right;
+  margin-right: 15px;
+  margin-top: 4px;
+}
+
+#section8 .legends-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+#section8 .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#section8 .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+#section8 .legend-dot.first-time {
+  background-color: #ff0800ff;
+  margin-top: 1px;
+  margin-left: 15px;
+}
+
+#section8 .legend-dot.repeat {
+  background-color: #e26600ff;
+}
+
+#section8 .legend-text {
+  font-size: 14px;
+  color: #B8B8B8;
+  font-weight: 400;
+}
+
+#section8 .chart-container {
+  width: 100%;
+  height: 250px;
+  background: transparent;
+  overflow-y: auto;
+}
+
+/* Loading State */
+#section8.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Error State */
+#section8.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  height: 300px;
+}
+
+.error-title {
+  font-size: 16px;
+  color: #FF0000;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+}
+
+/* Tablets and Small Laptops */
+@media screen and (max-width: 1024px) and (min-width: 768px) {
+  .section8-title {
+    font-size: 12px;
+  }
+  
+  .legends-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .legend-text {
+    font-size: 11px;
+  }
+  
+  .chart-container {
+    height: 200px;
+  }
+  
+  .loading-text {
+    font-size: 12px;
+  }
+  
+  .error-title {
+    font-size: 13px;
+  }
+  
+  .error-message {
+    font-size: 10px;
+  }
+}
+
+/* Tablets Portrait */
+@media screen and (max-width: 768px) {
+  .section8-title {
+    font-size: 11px;
+  }
+  
+  .legends-container {
+    gap: 6px;
+  }
+  
+  .legend-text {
+    font-size: 10px;
+  }
+  
+  .chart-container {
+    height: 180px;
+  }
+  
+  .loading-text {
+    font-size: 11px;
+  }
+  
+  .error-title {
+    font-size: 12px;
+  }
+  
+  .error-message {
+    font-size: 9px;
+  }
+}
+
+/* Mobile Devices */
+@media screen and (max-width: 480px) {
+  .section8-title {
+    font-size: 10px;
+  }
+  
+  .legend-text {
+    font-size: 9px;
+  }
+  
+  .chart-container {
+    height: 150px;
+  }
+  
+  .loading-text {
+    font-size: 10px;
+  }
+  
+  .error-title {
+    font-size: 11px;
+  }
+  
+  .error-message {
+    font-size: 8px;
+  }
+}

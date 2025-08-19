@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Tawuniya:wght@400;600;700&display=swap');
+
+:root{
+  --font-main: 'Tawuniya', sans-serif;
+  --critical-color: #e43939;
+  --critical-bg: #FFE5E5;
+  --color-light-bg: #f8f9fa;
+  --color-border: #e9ecef;
+  --color-text: #495057;
+  --color-mid-grey: #616161;
+  --radius-lg: 12px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+
+
+
+/* scope to #section1 so Dashboard.css doesn't bleed in */
+#section1.section1-v2{
+  font-family: var(--font-main);
+  padding: 16px;
+  box-sizing: border-box;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* heading */
+#section1 h2{
+  color: #B8B8B8;
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0 0 14px 8px;
+  font-family: var(--font-main);
+}
+
+/* centered card with fixed max width (responsive) */
+#section1 .detailed-notification-card{
+  position: relative;
+  width: min(760px, calc(100% - 48px));
+  max-width: 760px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* thin vertical accent INSIDE the card (matches your screenshot) */
+#section1 .left-accent{
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: var(--critical-color);
+  border-radius: 4px;
+  z-index: 3;
+}
+
+/* header: leave left padding to avoid overlapping accent */
+#section1 .notification-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 1px 20px 20px; 
+  background: #fff;
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+/* left group: pill + title */
+#section1 .notification-content{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0; 
+}
+
+/* priority pill */
+#section1 .notification-priority{
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-block;
+    line-height: 1;
+    background: var(--critical-bg);
+    color: var(--critical-color);
+    /* border: 1px solid rgba(228,57,57,0.08); */
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
+/* types (you can keep existing classes) */
+#section1 .notification-priority.high{ color: #b60202; background: #fff6f6; }
+#section1 .notification-priority.mid{  color: #e9681d; background: #fff6ef; }
+
+/* title */
+#section1 .notification-message{
+  color: #111;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* time */
+#section1 .notification-time{
+  color: var(--color-mid-grey);
+  font-size: 10px;
+  white-space: nowrap;
+  align-self: flex-start;
+  margin-left: 8px;
+  margin-top: 2px;
+}
+
+/* details area: same left indent so content lines up with title */
+#section1 .notification-details{
+  padding: 12px 18px 20px 56px;
+  background-color: #fff;
+  /* border-top: 1px solid var(--color-border); */
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+#section1 .notification-details p{
+  margin: 0;
+  color: var(--color-text);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  padding: 0 5px;
+}
+
+/* small screens */
+@media (max-width: 560px){
+  #section1{
+    padding: 12px;
+  }
+  #section1 .detailed-notification-card{
+    width: calc(100% - 32px);
+    margin: 0 16px;
+  }
+  #section1 .left-accent{ left: 12px; top: 12px; bottom: 12px; width: 3px; }
+  #section1 .notification-header{ padding: 12px 12px 10px 48px; }
+  #section1 .notification-details{ padding: 10px 12px 14px 48px; }
+  #section1 .notification-message{ font-size: 14px; }
+  #section1 .notification-details p{ font-size: 12px; }
+}
+
+/* defensive overrides for properties Dashboard.css might set */
+#section1 .notification-content, 
+#section1 .notification-header,
+#section1 .notification-details,
+#section1 .notification-priority,
+#section1 .notification-message,
+#section1 .notification-time{
+  /* ensure these properties win over less specific global rules */
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+
+/* ---------- 1440px / MacBook-specific tweaks ---------- */
+@media (min-width:1280px) and (max-width:1440px) {
+  /* make the card a little narrower so it doesn't stretch awkwardly inside dashboard columns */
+  #section1 .detailed-notification-card{
+    width: min(640px, calc(100% - 48px));
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* thinner accent so it doesn't dominate vertically and moved slightly left */
+  #section1 .left-accent{
+    left: 14px;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+  }
+
+  /* header padding reduced to avoid wrapping of title/time */
+  #section1 .notification-header{
+      padding: 14px 12px 10px 22px;
+      gap: 5px;
+  }
+
+  /* priority pill slightly smaller so it doesn't push text */
+  #section1 .notification-priority{
+    padding: 4px 8px;
+    font-size: 11px;
+    margin-left: 8px;
+  }
+
+  /* Reduce title size slightly so it fits better on one line */
+  #section1 .notification-message{
+    font-size: 14px;
+    line-height: 1.15;
+  }
+
+  /* reduce detail left padding and inner padding so content is tighter */
+  #section1 .notification-details{
+    padding: 10px 14px 16px 52px;
+  }
+
+  /* details paragraph spacing and wrapping improvements */
+  #section1 .notification-details p{
+    padding: 0px 0px 0px 25px;
+    font-size: 10px;
+    line-height: 1.4;
+    margin-left: -30px;
+  }
+
+  /* ensure time stays on one line and won't wrap under tight conditions */
+  #section1 .notification-time{
+    font-size: 12px;
+    white-space: nowrap;
+    font-size: 10px;
+
+  }
+
+
+  
+}
